@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <!-- Date Header (Initially hidden) -->
+    <TextView
+        android:id="@+id/tv_date_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="24 Apr 2025" />
+
+    <!-- Timeline -->
+    <View
+        android:id="@+id/timeline_line"
+        android:layout_width="2dp"
+        android:layout_height="0dp"
+        android:background="@drawable/timeline_line"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/iv_anime_poster"
+        app:layout_constraintStart_toStartOf="@+id/iv_anime_poster"
+        app:layout_constraintTop_toBottomOf="@+id/tv_date_header" />
+
+    <ImageView
+        android:id="@+id/iv_anime_poster"
+        android:layout_width="120dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_date_header"
+        tools:src="@tools:sample/backgrounds/scenic" />
+
+    <TextView
+        android:id="@+id/tv_anime_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/iv_anime_poster"
+        app:layout_constraintTop_toTopOf="@+id/iv_anime_poster"
+        tools:text="Fuguushoku Kanteishi ga Jitsu wa Saikyou Datta" />
+
+    <ImageView
+        android:id="@+id/iv_clock_icon"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginTop="8dp"
+        android:src="@drawable/ic_clock"
+        app:layout_constraintStart_toStartOf="@+id/tv_anime_title"
+        app:layout_constraintTop_toBottomOf="@+id/tv_anime_title" />
+
+    <TextView
+        android:id="@+id/tv_watched_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:textColor="#AAAAAA"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_clock_icon"
+        app:layout_constraintStart_toEndOf="@+id/iv_clock_icon"
+        app:layout_constraintTop_toTopOf="@+id/iv_clock_icon"
+        tools:text="10:26" />
+
+    <TextView
+        android:id="@+id/tv_episode_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:textColor="#AAAAAA"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_watched_time"
+        app:layout_constraintStart_toEndOf="@+id/tv_watched_time"
+        app:layout_constraintTop_toTopOf="@+id/tv_watched_time"
+        tools:text="Episode 10" />
+
+    <ProgressBar
+        android:id="@+id/pb_watch_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="4dp"
+        android:layout_marginTop="8dp"
+        android:progressDrawable="@drawable/custom_progress_bar_red"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/iv_clock_icon"
+        app:layout_constraintTop_toBottomOf="@+id/iv_clock_icon"
+        tools:progress="60" />
+
+    <TextView
+        android:id="@+id/tv_progress_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#AAAAAA"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pb_watch_progress"
+        tools:text="02:07/23:40" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
